@@ -1,0 +1,307 @@
+/* "Me" space: one rounded panel. A sky photo sits behind the heading and frosted-glass feature
+   cards that move along like a factory conveyor. Five cards sit on the belt and a sixth waits
+   off-screen; every step the belt moves one slot left, the first card tips off the end and the
+   waiting card rolls in from the right. The photo fades to black, and each card's dashed white
+   wire runs down into the black "Made just for you" band. */
+.section {
+    composes: theme from './theme.module.css';
+    --me-font: var(--sb-body);
+    --me-slots: 5;
+    --me-move: 1100ms;
+    --me-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --me-pop: cubic-bezier(0.2, 0.8, 0.2, 1);
+    padding: var(--sb-section-space) var(--sb-section-gutter);
+    font-family: var(--me-font);
+    color: #fff;
+}
+
+.panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(24px, 3vw, 40px);
+    background: #000;
+}
+
+/* Photo fills the top of the panel and fades into the black band */
+.photo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 78%;
+    background: url('/images/me/banner.png') 100% 1% / cover no-repeat;
+}
+
+/* Frosted blur over the bottom of the photo, strengthening towards the black band */
+.photo::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 7%;
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    -webkit-mask: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+    mask: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+}
+/* 
+.photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, rgba(40, 80, 150, 0.45) 0%, rgba(40, 80, 150, 0.15) 45%, transparent 70%),
+        linear-gradient(to bottom, rgba(30, 60, 120, 0.25) 0%, transparent 35%, transparent 60%, #000 100%);
+} */
+
+.head {
+    padding: clamp(40px, 5vw, 64px) 16px 0;
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
+}
+
+.intro {
+    margin: 14px 0 0;
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.suite {
+    margin-top: clamp(48px, 8vw, 150px);
+}
+
+/* ── CONVEYOR ── */
+/* Clip sideways only, so cards can lift and tip off the belt without being cut off */
+.viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 14px clamp(8px, 2.5vw, 48px) 0;
+}
+
+.track {
+    display: flex;
+    will-change: transform;
+}
+
+.moving .track {
+    transform: translateX(calc(-100% / var(--me-slots)));
+    transition: transform var(--me-move) var(--me-ease);
+}
+
+.slot {
+    display: flex;
+    justify-content: center;
+    flex: 0 0 calc(100% / var(--me-slots));
+    padding: 0 clamp(6px, 1.2vw, 20px);
+    box-sizing: border-box;
+}
+
+/* Card plus its dashed wire; this is what rides, tips off and drops in */
+.cardCol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 260px;
+    transform-origin: 50% 100%;
+}
+
+/* Every card bobs as it moves along */
+.moving .cardCol {
+    animation: meRide var(--me-move) var(--me-ease);
+}
+
+/* The first card tips off the end of the belt... */
+.moving .slot:first-child .cardCol {
+    transform-origin: 0% 100%;
+    animation: meExit var(--me-move) var(--me-ease) forwards;
+}
+
+/* ...and the waiting card rolls in from the right */
+.slot:last-child .cardCol {
+    opacity: 0;
+}
+
+.moving .slot:last-child .cardCol {
+    transform-origin: 100% 100%;
+    animation: meEnter var(--me-move) var(--me-ease) forwards;
+}
+
+@keyframes meRide {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    30% { transform: translateY(-8px) rotate(-1.5deg); }
+    65% { transform: translateY(-3px) rotate(1deg); }
+}
+
+@keyframes meExit {
+    0% { opacity: 1; transform: translateY(0) rotate(0); }
+    40% { opacity: 1; transform: translateY(-6px) rotate(-4deg); }
+    100% { opacity: 0; transform: translateY(40px) rotate(-22deg); }
+}
+
+@keyframes meEnter {
+    0% { opacity: 0; transform: translateY(-36px) rotate(14deg); }
+    55% { opacity: 1; transform: translateY(-6px) rotate(-2deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+/* ── GLASS CARD ── */
+.card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 476 / 506;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: clamp(16px, 1.6vw, 24px);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.06) 100%);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 0 24px rgba(255, 255, 255, 0.08),
+        0 16px 36px -18px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.8s var(--me-pop), box-shadow 0.8s var(--me-pop);
+}
+
+/* Soft light across the top edge of the glass */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 28%);
+    pointer-events: none;
+}
+
+.card:hover,
+.card:focus-visible {
+    color: #fff;
+    transform: scale(1.035);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 0 24px rgba(255, 255, 255, 0.1),
+        0 22px 44px -20px rgba(0, 0, 0, 0.5);
+}
+
+.card:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.cardImg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.cardTitle {
+    position: absolute;
+    z-index: 1;
+    top: clamp(12px, 1.4vw, 22px);
+    left: clamp(12px, 1.4vw, 22px);
+    right: 12px;
+    font-family: var(--sb-display);
+    font-size: clamp(14px, 1.3vw, 20px);
+    font-weight: 600;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Dashed white wire from each card down into the black band; it moves with its card */
+.connector {
+    height: clamp(32px, 5vw, 80px);
+    border-left: 2px dashed rgba(255, 255, 255, 0.9);
+}
+
+/* ── BANNER ── */
+.banner {
+    padding: clamp(16px, 2vw, 32px) 16px clamp(48px, 6vw, 96px);
+    text-align: center;
+}
+
+.bannerHeading {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.bannerText {
+    margin: 16px 0 0;
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 500;
+    line-height: 1.3;
+    color: #fff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+    .section {
+        --me-slots: 4;
+    }
+}
+
+@media (max-width: 860px) {
+    .section {
+        --me-slots: 3;
+    }
+
+    .photo {
+        height: 70%;
+        background-position: 75% 20%;
+    }
+}
+
+@media (max-width: 600px) {
+    .section {
+        --me-slots: 2;
+    }
+
+    .cardTitle {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+        transform: none;
+    }
+
+    .moving .track,
+    .moving .cardCol {
+        transition: none;
+        animation: none;
+    }
+}

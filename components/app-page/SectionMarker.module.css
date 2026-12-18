@@ -1,0 +1,62 @@
+/* Feature label above a section heading: outlined number, a short rule, the feature name */
+.marker {
+    composes: theme from './theme.module.css';
+    --mk-ink: var(--sb-ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px;
+    font-family: var(--sb-body);
+    color: var(--mk-ink);
+    scroll-margin-top: 110px;
+}
+
+.center {
+    justify-content: center;
+}
+
+.num {
+    font-family: var(--sb-display);
+    font-size: clamp(40px, 4vw, 56px);
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 0.85;
+    /* own colour for the outline: currentColor would be the transparent fill */
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--mk-ink);
+}
+
+.rule {
+    width: 28px;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.35;
+}
+
+.name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dark {
+    --mk-ink: #fff;
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .marker {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .num {
+        font-size: 36px;
+    }
+
+    .name {
+        font-size: 13px;
+    }
+}

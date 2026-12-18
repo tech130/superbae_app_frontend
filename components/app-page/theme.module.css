@@ -1,0 +1,88 @@
+/* Shared design tokens for the app page sections. Each section's root class pulls these in with
+   `composes: theme from './theme.module.css'` and only reads var(--sb-*), so colours and type stay
+   consistent across the hero, trackers, Me, partner, journal and wardrobe sections. */
+.theme {
+    /* Type: one display face for headings, one body face for everything else */
+    --sb-display: 'SfPro', sans-serif;
+    --sb-body: 'SfPro', sans-serif;
+
+    /* Neutrals (ink matches the main site's #111) */
+    --sb-ink: #111111;
+    --sb-ink-2: #2a2a2a;
+    --sb-muted: #666666;
+    --sb-line: #e5e5e5;
+    --sb-card: #ffffff;
+    --sb-surface: #f5f5f5;
+    --sb-surface-2: #ebebeb;
+
+    /* Primary/secondary follow the main site's black and white: buttons and accents are ink
+       (white on dark backgrounds). Colour lives in the card tones and illustrations below. */
+    --sb-accent: #111111;
+    --sb-accent-hover: #333333;
+    --sb-accent-soft: #efefef;
+    --sb-accent-ink: #111111;
+
+    /* Card pastels, shared by every section */
+    --sb-blush: #fbe4ea;
+    --sb-lilac: #ece6fb;
+    --sb-mint: #e1f2eb;
+    --sb-sky: #e2ebfa;
+    --sb-butter: #fdf0cf;
+    --sb-peach: #fde7dc;
+
+    /* Shape */
+    --sb-radius-panel: 48px;
+    --sb-radius-card: 24px;
+    --sb-radius-pill: 999px;
+    --sb-shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 12px 28px -14px rgba(17, 17, 17, 0.18);
+
+    /* CTA buttons: deep slate with a lit top edge, a shaded bottom edge and a stacked drop shadow */
+    --sb-cta-bg: rgb(15, 23, 42);
+    --sb-cta-bg-hover: rgb(30, 41, 59);
+    --sb-cta-ink: #ffffff;
+    --sb-cta-radius: 12px;
+    --sb-cta-shadow:
+        rgba(255, 255, 255, 0.2) 0px 5px 8px 0px inset,
+        rgba(0, 0, 0, 0.8) 0px -5px 8px 0px inset,
+        rgba(0, 0, 0, 0.25) 0px 0.602187px 0.602187px -0.833333px,
+        rgba(0, 0, 0, 0.25) 0px 2.28853px 2.28853px -1.66667px,
+        rgba(0, 0, 0, 0.25) 0px 10px 10px -2.5px;
+
+    /* Section spacing, shared by all six feature sections so they line up:
+       outside a rounded panel (side gutter + space above/below), and inside it */
+    --sb-section-gutter: clamp(12px, 2vw, 24px);
+    --sb-section-space: clamp(12px, 1.5vw, 24px);
+    --sb-panel-pad-y: clamp(48px, 6vw, 88px);
+    --sb-panel-pad-x: clamp(20px, 5vw, 80px);
+
+    /* Anchor jumps land below the sticky feature bar */
+    scroll-margin-top: 76px;
+}
+
+/* Highlighted words in headings: a soft multi-colour gradient that keeps flowing through the text.
+   Use with `composes: gradientText from './theme.module.css';` on the highlighted span. */
+.gradientText {
+    color: transparent;
+    background: linear-gradient(90deg, rgb(96, 187, 241), rgb(198, 225, 241), rgb(245, 126, 147), rgb(180, 168, 255), rgb(200, 241, 255), rgb(237, 165, 178)) 0% 0% / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gradientRun 4s ease-in-out infinite;
+}
+
+@keyframes gradientRun {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gradientText {
+        animation: none;
+    }
+}

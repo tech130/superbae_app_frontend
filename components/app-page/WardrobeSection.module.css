@@ -1,0 +1,969 @@
+/* Digital wardrobe: header row + bento of feature cards. Uses the shared app-page theme. */
+.section {
+    composes: theme from './theme.module.css';
+    padding: var(--sb-section-space) var(--sb-section-gutter);
+    font-family: var(--sb-body);
+    color: var(--sb-ink);
+}
+
+.panel {
+    padding: var(--sb-panel-pad-y) var(--sb-panel-pad-x);
+    border-radius: var(--sb-radius-panel);
+    background: var(--sb-surface);
+}
+
+/* ── HEADER ── */
+.head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    align-items: stretch;
+    gap: 32px 64px;
+    margin-bottom: 48px;
+}
+
+/* Left column fills the Ara card's height: title and copy on top, closet strip at the bottom */
+.headMain {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.headText {
+    max-width: 520px;
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--sb-muted);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--sb-card);
+}
+
+.stats strong {
+    font-family: var(--sb-display);
+    font-size: 20px;
+    font-weight: 700;
+    font-stretch: 85%;
+    font-variation-settings: 'wdth' 85;
+    line-height: 1.1;
+}
+
+.stats span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sb-muted);
+}
+
+/* ── CLOSET STRIP ── */
+.strip {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 28px;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+    mask: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+}
+
+.stripLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 48px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.stripDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22b36b;
+}
+
+/* Row of pieces listed twice; sliding it by half its width loops seamlessly */
+.stripRow {
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    animation: stripSlide 32s linear infinite;
+}
+
+.stripReverse {
+    animation-direction: reverse;
+}
+
+.strip:hover .stripRow {
+    animation-play-state: paused;
+}
+
+.stripRow img {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: 16px;
+    background: var(--sb-card);
+    object-fit: cover;
+}
+
+@keyframes stripSlide {
+    to {
+        transform: translateX(calc(-50% - 5px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stripRow {
+        animation: none;
+    }
+}
+
+.tag {
+    display: inline-block;
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 36px;
+    text-decoration: underline 5px var(--sb-accent);
+    text-underline-offset: 8px;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--sb-ink);
+}
+
+/* Highlighted part of the heading: the shared flowing gradient */
+.accent {
+    composes: gradientText from './theme.module.css';
+}
+
+
+
+
+/* ── ARA AI CARD (header, top right) ── */
+.ara {
+    --ara-violet: #7c5cd6;
+    padding: 20px;
+    border-radius: var(--sb-radius-card);
+    background: var(--sb-card);
+    box-shadow: var(--sb-shadow-card);
+}
+
+.araHead {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* The cloud mascot as a big widget with a soft glow, bobbing gently */
+.araWidget {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: clamp(68px, 6vw, 84px);
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 40%, #fff 0%, var(--sb-lilac) 70%);
+    box-shadow: 0 0 0 6px rgba(236, 230, 251, 0.5), 0 14px 32px -12px rgba(124, 92, 214, 0.55);
+}
+
+.araWidget img {
+    width: 80%;
+    animation: araBob 3s ease-in-out infinite alternate;
+}
+
+@keyframes araBob {
+    to {
+        transform: translateY(-6px) rotate(-3deg);
+    }
+}
+
+.araName {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.araName strong {
+    font-family: var(--sb-display);
+    font-size: clamp(24px, 2vw, 28px);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-variation-settings: 'wdth' 85;
+    line-height: 1;
+}
+
+.araName em {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ara-violet);
+}
+
+.araStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 3px 10px 3px 8px;
+    border-radius: var(--sb-radius-pill);
+    background: #e6f6ee;
+    color: #1d7a4c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Pulsing "live" dot */
+.araLive {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22b36b;
+    box-shadow: 0 0 0 0 rgba(34, 179, 107, 0.6);
+    animation: araPulse 1.8s ease-out infinite;
+}
+
+@keyframes araPulse {
+    to {
+        box-shadow: 0 0 0 7px rgba(34, 179, 107, 0);
+    }
+}
+
+.araText {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--sb-muted);
+}
+
+.araPerks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.araPerks li {
+    padding: 5px 10px 5px 8px;
+    border-radius: var(--sb-radius-pill);
+    background: #f3eefe;
+    color: #4b3593;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.araPerks li::before {
+    content: '✓ ';
+    color: var(--ara-violet);
+}
+
+/* ── ARA CHAT ── */
+.araChat {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 20px;
+    background: var(--sb-surface);
+}
+
+/* Fixed height, newest step at the bottom; older ones slide up and fade out at the top */
+.araThread {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 210px;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 36px);
+    mask: linear-gradient(to bottom, transparent 0, #000 36px);
+    transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+}
+
+/* End of the loop: the whole chat softly fades away before it replays */
+.araCollapsing {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-8px);
+}
+
+.msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex: none;
+    animation: msgIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes msgIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+}
+
+.msgMe {
+    justify-content: flex-end;
+}
+
+.msgAra {
+    align-items: flex-start;
+}
+
+.msgAvatar {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--sb-lilac);
+    object-fit: contain;
+}
+
+.msgBody {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 86%;
+}
+
+.msgMe .msgBody {
+    align-items: flex-end;
+}
+
+.msgBubble {
+    padding: 9px 13px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.msgMe .msgBubble {
+    border-bottom-right-radius: 4px;
+    background: var(--sb-ink);
+    color: #fff;
+}
+
+/* "Thinking" / "Articulating" label with a light sweeping across it; settles to "Thought for 3s" */
+.think {
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sb-muted);
+}
+
+.thinkLive {
+    background: linear-gradient(90deg, #9a9a9a 0%, #9a9a9a 35%, #1a1a1a 50%, #9a9a9a 65%, #9a9a9a 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: thinkShimmer 1.4s linear infinite;
+}
+
+@keyframes thinkShimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -150% 0;
+    }
+}
+
+/* Ara's reply, written in word by word: each word fades up out of a slight blur */
+.araSays {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--sb-ink-2);
+}
+
+.word {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+    animation: wordIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) forwards;
+}
+
+.wordB {
+    font-weight: 800;
+    color: var(--sb-ink);
+}
+
+@keyframes wordIn {
+    from {
+        opacity: 0;
+        filter: blur(4px);
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+/* The look Ara suggests, popping in under its reply */
+.msgOutfit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid #e4dbfb;
+    border-radius: 14px;
+    background: var(--sb-card);
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.92);
+    }
+}
+
+.msgOutfit img {
+    flex: none;
+    width: 46px;
+    height: 58px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.msgOutfit span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.msgOutfit strong {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.msgOutfit em {
+    font-size: 11px;
+    font-style: normal;
+    color: var(--sb-muted);
+}
+
+/* Confirmation badge at the end of the chat */
+.receipt {
+    flex: none;
+    display: flex;
+    padding-left: 34px;
+}
+
+.receipt span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 8px;
+    border-radius: var(--sb-radius-pill);
+    background: #e6f6ee;
+    color: #1d7a4c;
+    font-size: 12px;
+    font-weight: 700;
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.receipt svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Decorative "Ask Ara" input under the chat */
+.araInput {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-card);
+    font-size: 13px;
+    color: var(--sb-muted);
+}
+
+.araSend {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sb-ink);
+    color: #fff;
+}
+
+.araSend svg {
+    width: 14px;
+    height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .araWidget img,
+    .araLive,
+    .msg,
+    .thinkLive,
+    .msgOutfit,
+    .receipt span {
+        animation: none;
+    }
+
+    .word {
+        opacity: 1;
+        animation: none;
+    }
+
+    .araThread {
+        transition: none;
+    }
+}
+
+/* ── BENTO ── */
+.bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: var(--sb-radius-card);
+    background: var(--sb-card);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sb-shadow-card);
+}
+
+.tryon {
+    grid-column: span 7;
+    grid-row: span 2;
+}
+
+.closet,
+.planner {
+    grid-column: span 5;
+}
+
+.small {
+    grid-column: span 6;
+}
+
+.cardHead {
+    margin-bottom: 20px;
+}
+
+.kicker {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-accent-soft);
+    color: var(--sb-accent-ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cardTitle {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: 26px;
+    font-weight: 600;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1.1;
+    color: var(--sb-ink);
+}
+
+.cardText {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--sb-muted);
+}
+
+/* ── TRY-ON VISUAL ── */
+.tryonVisual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+.tryonVisual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* max-height: 460px; */
+    object-fit: contain;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--sb-line);
+}
+
+.actionMain,
+.action {
+    padding: 10px 16px;
+    border-radius: var(--sb-radius-pill);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.actionMain {
+    background: var(--sb-ink);
+    color: #fff;
+}
+
+.action {
+    border: 1px solid var(--sb-line);
+    color: var(--sb-ink);
+}
+
+/* ── CLOSET ── */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    padding: 6px 12px;
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-card);
+    color: var(--sb-ink);
+    font-family: var(--sb-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip:hover {
+    border-color: var(--sb-ink);
+}
+
+.chipOn {
+    border-color: var(--sb-ink);
+    background: var(--sb-ink);
+    color: #fff;
+}
+
+.closetGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.tile {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: var(--sb-surface);
+    overflow: hidden;
+}
+
+.tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.tile:hover img {
+    transform: scale(1.05);
+}
+
+/* ── PLANNER ── */
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 4px;
+    border-radius: 14px;
+    background: var(--sb-surface);
+}
+
+.dayEvent {
+    background: var(--sb-accent-soft);
+    box-shadow: inset 0 0 0 2px var(--sb-accent);
+}
+
+.dayToday {
+    background: var(--sb-accent-soft);
+    box-shadow: inset 0 0 0 2px var(--sb-accent);
+}
+
+.dayName {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sb-muted);
+}
+
+.dayDate {
+    font-family: var(--sb-display);
+    font-size: 20px;
+    font-weight: 700;
+    font-stretch: 88%;
+}
+
+.daySlot {
+    display: block;
+    width: 100%;
+    max-width: 44px;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.daySlot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.eventNote {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sb-accent);
+}
+
+/* ── SMALL CARDS ── */
+.small .cardTitle {
+    margin-top: auto;
+}
+
+.bubbles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.bubbleIn,
+.bubbleOut {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bubbleIn {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: var(--sb-card);
+}
+
+.bubbleOut {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: var(--sb-accent);
+    color: #fff;
+}
+
+
+
+
+.picks {
+    display: flex;
+    margin-bottom: 28px;
+}
+
+.picks img {
+    width: 56px;
+    height: 56px;
+    margin-right: -12px;
+    border: 3px solid var(--sb-mint);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ── BENTO ENTRANCE ──
+   Once the bento scrolls into view: closet tiles drop in one after another (again on every
+   category switch), the friends' chat bubbles pop in turn, and the style picks stack in */
+.bento:not(.bentoIn) .tile,
+.bento:not(.bentoIn) .bubbleIn,
+.bento:not(.bentoIn) .bubbleOut,
+.bento:not(.bentoIn) .picks img {
+    opacity: 0;
+}
+
+.bentoIn .tile {
+    animation: wdDropIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes wdDropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.94);
+    }
+}
+
+.bentoIn .bubbleIn,
+.bentoIn .bubbleOut {
+    animation: wdPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(0.3s + var(--i, 0) * 0.9s);
+}
+
+.bentoIn .picks img {
+    animation: wdPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(0.3s + var(--i, 0) * 90ms);
+}
+
+@keyframes wdPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bento:not(.bentoIn) .tile,
+    .bento:not(.bentoIn) .bubbleIn,
+    .bento:not(.bentoIn) .bubbleOut,
+    .bento:not(.bentoIn) .picks img {
+        opacity: 1;
+    }
+
+    .bentoIn .tile,
+    .bentoIn .bubbleIn,
+    .bentoIn .bubbleOut,
+    .bentoIn .picks img {
+        animation: none;
+    }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+    .tryon {
+        grid-column: span 12;
+        grid-row: auto;
+    }
+
+    .closet,
+    .planner {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 991px) {
+    .head {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .closet,
+    .planner {
+        grid-column: span 12;
+    }
+
+    .small {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 767px) {
+    .panel {
+        border-radius: 32px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .small {
+        grid-column: span 12;
+    }
+}
+
+/* The closet grid always takes its full 4 × 3 space, so switching to a category with fewer
+   pieces doesn't shrink the closet card (and the try-on card beside it, which spans its rows).
+   Four columns keep the right-hand column short enough that the try-on card isn't mostly empty. */
+.closetGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    aspect-ratio: 4 / 3;
+    align-content: start;
+}
+
+/* the try-on image grows into the card instead of capping at 460px */
+.tryonVisual img {
+    max-height: 620px;
+}

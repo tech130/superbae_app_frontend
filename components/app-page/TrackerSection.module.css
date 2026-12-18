@@ -1,0 +1,920 @@
+/* Tracker feature tabs. Values follow the reference design (grassfeld.com budget page, #event-budget) one to one. */
+.section {
+    composes: theme from './theme.module.css';
+    --tr-pad: var(--sb-panel-pad-x);
+    --tr-heading: var(--sb-display);
+    --tr-body: var(--sb-body);
+    --tr-ink: var(--sb-ink);
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    overflow: clip;
+    border-bottom-left-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+    background: #fff;
+    color: var(--tr-ink);
+    font-family: var(--tr-body);
+    letter-spacing: 0.03em;
+    /* Same side gutter as the other sections */
+    padding: 0 var(--sb-section-gutter);
+}
+
+.inner {
+    padding: 0 var(--tr-pad);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(1px, 1fr));
+    gap: 0.5rem;
+    padding: var(--sb-panel-pad-y) 0;
+}
+
+/* ── HEADER ── */
+.head {
+    grid-area: 1 / 4 / 2 / 10;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    max-width: 19ch;
+    font-family: var(--tr-heading);
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    color: var(--tr-ink);
+}
+
+/* Highlighted part of the heading: the shared flowing gradient */
+.accent {
+    composes: gradientText from './theme.module.css';
+}
+
+.text {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    opacity: 0.7;
+}
+
+/* ── TABS ── */
+.tabs {
+    grid-area: span 1 / span 12 / span 1 / span 12;
+    position: relative;
+    display: flex;
+    flex-flow: row;
+    align-items: stretch;
+    aspect-ratio: 1.95;
+    min-height: 680px;
+    width: calc(100% + var(--tr-pad) * 2);
+    margin-left: calc(var(--tr-pad) * -1);
+    padding: 1.8rem;
+    border-radius: 3rem;
+    overflow: clip;
+    box-sizing: border-box;
+}
+
+.bgWrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+}
+
+.layer,
+.captionLayer {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.layer.on,
+.captionLayer.on {
+    opacity: 1;
+}
+
+.layer {
+    position: absolute;
+    inset: 0;
+}
+
+.visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* White card on the left */
+.panel {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 33%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    border-radius: 2.5rem;
+    background: #fff;
+    text-align: center;
+}
+
+.panelTitle {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--tr-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1.2;
+    letter-spacing: 0;
+    opacity: 0.7;
+}
+
+.nav {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+}
+
+.navItem {
+    position: relative;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--sb-line);
+    color: rgba(17, 17, 17, 0.42);
+    transition: color 0.2s ease;
+}
+
+.navItem:last-child {
+    border-bottom: 0;
+}
+
+.navItemOn {
+    color: var(--sb-ink);
+}
+
+.navBtn {
+    display: flex;
+    align-items: center;
+    /* explicit: a global button style centres content otherwise */
+    justify-content: flex-start;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.2rem 0.5rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: none;
+    color: inherit;
+    font-family: var(--tr-body);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.navBtn:hover {
+    background: var(--sb-surface);
+}
+
+.navItemOn .navBtn {
+    background: var(--sb-surface);
+}
+
+/* Inactive rows fade their icon with the label */
+.navIcon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navItemOn .navIcon,
+.navBtn:hover .navIcon {
+    opacity: 1;
+}
+
+.navItemOn .navIcon {
+    transform: scale(1.12);
+}
+
+/* Icons: the active one pops in with a little wiggle, then keeps bobbing gently;
+   the others wiggle when hovered */
+.navItemOn .navIcon {
+    animation:
+        trIconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+        trIconBob 2.4s ease-in-out 0.6s infinite alternate;
+}
+
+.navItem:not(.navItemOn) .navBtn:hover .navIcon {
+    animation: trIconWiggle 0.5s ease-in-out;
+}
+
+@keyframes trIconPop {
+    0% {
+        transform: scale(0.7) rotate(0);
+    }
+    45% {
+        transform: scale(1.3) rotate(-12deg);
+    }
+    70% {
+        transform: scale(1.05) rotate(8deg);
+    }
+    100% {
+        transform: scale(1.12) rotate(0);
+    }
+}
+
+@keyframes trIconBob {
+    from {
+        transform: scale(1.12) translateY(0) rotate(0);
+    }
+    to {
+        transform: scale(1.12) translateY(-3px) rotate(-6deg);
+    }
+}
+
+@keyframes trIconWiggle {
+    25% {
+        transform: rotate(-12deg) scale(1.08);
+    }
+    60% {
+        transform: rotate(9deg) scale(1.08);
+    }
+}
+
+/* Autoplay timer: a thin line under the active row that fills, then the list moves on */
+.navProgress {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sb-ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation-name: trNavProgress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes trNavProgress {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navItemOn .navIcon,
+    .navItem:not(.navItemOn) .navBtn:hover .navIcon {
+        animation: none;
+    }
+}
+
+.mobGrid {
+    display: none;
+}
+
+/* Two bold lines closing the menu panel */
+.panelNote {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sb-line);
+    align-self: stretch;
+    text-align: left;
+}
+
+.panelNote strong {
+    font-family: var(--tr-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-stretch: 80%;
+    font-variation-settings: 'wdth' 80;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--tr-ink);
+}
+
+.panelNote span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--sb-muted);
+}
+
+
+
+/* Darkens the photo so the white badge and caption stay readable */
+.visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.35) 0%, rgba(17, 17, 17, 0.1) 40%, rgba(17, 17, 17, 0.55) 100%);
+}
+
+/* ── PHONE SCREEN ON THE PHOTO (when a tracker has its own `phone` art) ──
+   Sits right of the panel and runs off the bottom edge, like the design */
+.visual .phone {
+    inset: auto auto 0 var(--phone-x, 80%);
+    z-index: 1;
+    width: auto;
+    max-width: 65%;
+    height: 82%;
+    object-fit: cover;
+    object-position: center bottom;
+    filter: drop-shadow(0 24px 40px rgba(17, 17, 17, 0.35));
+    transform: translateX(-50%);
+}
+
+@media (max-width: 767px) {
+    .visual .phone {
+        --phone-x: 50%;
+        max-width: 70%;
+        height: 62%;
+    }
+}
+
+/* ── APP CARD ON THE PHOTO (habits / mood and cycle / progress) ──
+   Centred in the space right of the panel; sized in em so one font-size scales it */
+.ui {
+    --ui-x: 80%;
+    position: absolute;
+    z-index: 1;
+    top: 48%;
+    left: var(--ui-x);
+    width: 19em;
+    padding: 1.1em 1.2em 1.2em;
+    border-radius: 1.25em;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 1.5em 3em -1em rgba(17, 17, 17, 0.45);
+    color: var(--tr-ink);
+    font-family: var(--tr-body);
+    font-size: clamp(11px, 0.95vw, 14px);
+    letter-spacing: 0;
+    text-align: left;
+    transform: translate(-50%, -50%);
+}
+
+.uiHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    margin-bottom: 0.9em;
+}
+
+.uiHead strong {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.uiHead span {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--sb-muted);
+    white-space: nowrap;
+}
+
+/* Habits */
+.uiRow {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.55em 0;
+    border-top: 1px solid var(--sb-line);
+}
+
+.uiIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 0.6em;
+    background: var(--sb-surface);
+}
+
+.uiLabel {
+    flex: 1;
+    font-weight: 600;
+}
+
+.uiCheck {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: var(--sb-ink);
+    color: #fff;
+    font-size: 0.85em;
+}
+
+.uiMeta {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--sb-muted);
+}
+
+.uiChip {
+    display: inline-block;
+    margin-top: 0.7em;
+    padding: 0.4em 0.8em;
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-butter);
+    font-size: 0.85em;
+    font-weight: 700;
+}
+
+/* Mood and cycle */
+.uiMoods {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1em;
+}
+
+.uiMoods span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 50%;
+    background: var(--sb-surface);
+    font-size: 1.05em;
+    opacity: 0.55;
+}
+
+.uiMoods .uiMoodOn {
+    background: var(--sb-butter);
+    box-shadow: 0 0 0 2px var(--sb-ink);
+    opacity: 1;
+}
+
+.uiCycle {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    padding: 0.8em;
+    border-radius: 0.9em;
+    background: var(--sb-blush);
+}
+
+.uiRing {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 3.6em;
+    height: 3.6em;
+    border-radius: 50%;
+    background: conic-gradient(#e4577e var(--p), rgba(228, 87, 126, 0.2) 0);
+    line-height: 1;
+}
+
+.uiRing::before {
+    content: '';
+    position: absolute;
+    inset: 0.35em;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.uiRing b,
+.uiRing small {
+    position: relative;
+}
+
+.uiRing b {
+    font-size: 1.15em;
+}
+
+.uiRing small {
+    font-size: 0.7em;
+    color: var(--sb-muted);
+}
+
+.uiCycleText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.uiCycleText strong {
+    font-weight: 700;
+}
+
+.uiCycleText span {
+    font-size: 0.85em;
+    color: var(--sb-muted);
+}
+
+.uiTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin-top: 0.8em;
+}
+
+.uiTags span {
+    padding: 0.35em 0.7em;
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-surface);
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* Progress */
+.uiStat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+    margin-bottom: 0.8em;
+}
+
+.uiStat b {
+    font-family: var(--tr-heading);
+    font-size: 2.6em;
+    font-weight: 700;
+    font-stretch: 80%;
+    font-variation-settings: 'wdth' 80;
+    line-height: 1;
+}
+
+.uiStat em {
+    padding: 0.25em 0.6em;
+    border-radius: var(--sb-radius-pill);
+    background: var(--sb-mint);
+    font-size: 0.85em;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.uiBars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6em;
+    height: 7em;
+}
+
+.uiBar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.35em;
+    height: 100%;
+}
+
+.uiBar i {
+    width: 100%;
+    border-radius: 0.4em 0.4em 0.2em 0.2em;
+    background: var(--sb-lilac);
+}
+
+.uiBar:last-child i {
+    background: var(--sb-ink);
+}
+
+.uiBar small {
+    font-size: 0.75em;
+    font-weight: 600;
+    color: var(--sb-muted);
+}
+
+/* ── CARD ENTRANCE: replays each time a tracker opens (desktop `.on`, mobile `.navItemOn`) ──
+   The cycle ring fills like a gauge, the week's bars grow one after another, and chips pop in */
+@property --p {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+.on .uiRing,
+.navItemOn .uiRing {
+    animation: trRingFill 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+@keyframes trRingFill {
+    from {
+        --p: 0%;
+    }
+}
+
+.uiBar i {
+    transform-origin: 50% 100%;
+}
+
+.on .uiBar i,
+.navItemOn .uiBar i {
+    animation: trBarGrow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 60ms);
+}
+
+@keyframes trBarGrow {
+    from {
+        opacity: 0.3;
+        transform: scaleY(0);
+    }
+}
+
+.on .uiTags span,
+.on .uiMoods span,
+.on .uiStat em,
+.navItemOn .uiTags span,
+.navItemOn .uiMoods span,
+.navItemOn .uiStat em {
+    animation: trPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(0.5s + var(--i, 0) * 70ms);
+}
+
+@keyframes trPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .on .uiRing,
+    .on .uiBar i,
+    .on .uiTags span,
+    .on .uiMoods span,
+    .on .uiStat em,
+    .navItemOn .uiRing,
+    .navItemOn .uiBar i,
+    .navItemOn .uiTags span,
+    .navItemOn .uiMoods span,
+    .navItemOn .uiStat em {
+        animation: none;
+    }
+}
+
+/* Caption over the visual, right of the panel */
+.captionWrap {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.captionLayer {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 3.5rem 48% 3.5rem 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+    color: #fff;
+    pointer-events: none;
+}
+
+/* Per tracker (`captionPos`): copy at the top or the bottom of the photo, as its design needs */
+.captionTop {
+    justify-content: flex-start;
+}
+
+.captionBottom {
+    justify-content: flex-end;
+    padding-bottom: 22%;
+}
+
+.badge {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(50px);
+    backdrop-filter: blur(50px);
+    font-family: var(--tr-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.captionBlock {
+    max-width: 30ch;
+}
+
+.captionTitle {
+    margin: 0 0 0.75rem;
+    font-family: var(--tr-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.caption {
+    margin: 0;
+    font-family: var(--tr-body);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── RESPONSIVE (reference breakpoints) ── */
+@media (max-width: 991px) {
+    .head {
+        grid-area: span 1 / span 12 / span 1 / span 12;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .panel {
+        width: 42%;
+    }
+
+    .captionTitle {
+        font-size: 1.6rem;
+    }
+
+    .caption {
+        font-size: 1.1rem;
+    }
+
+    .ui {
+        --ui-x: 78%;
+        font-size: 11px;
+    }
+}
+
+
+/* Phones: accordion, each tab opens its own visual and caption */
+@media (max-width: 767px) {
+    .section {
+        border-bottom-left-radius: 1.5rem;
+        border-bottom-right-radius: 1.5rem;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .text {
+        font-size: 0.95rem;
+    }
+
+    .tabs {
+        aspect-ratio: auto;
+        width: 100%;
+        margin-left: 0;
+        padding: 1.5rem 0;
+        border-radius: 1.5rem;
+        background: var(--sb-surface);
+    }
+
+    .bgWrap,
+    .captionWrap {
+        display: none;
+    }
+
+    .panel {
+        width: 100%;
+        padding: 0 1.25rem;
+        gap: 1rem;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .panelTitle {
+        max-width: 100%;
+    }
+
+    .navItem {
+        padding: 0.75rem 0;
+    }
+
+    .navItemOn {
+        border-bottom: 0;
+    }
+
+    .navBtn {
+        font-size: 1.125rem;
+    }
+
+    .mobGrid {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 400ms, opacity 400ms;
+    }
+
+    .navItemOn .mobGrid {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .mobMask {
+        overflow: hidden;
+    }
+
+    .mobEl {
+        position: relative;
+        margin-top: 1.25rem;
+        min-height: 460px;
+        border-radius: 2rem;
+        overflow: hidden;
+    }
+
+    .mobEl .visual {
+        position: absolute;
+        inset: 0;
+    }
+
+    /* The card sits under the badge, with the caption below it */
+    .ui {
+        --ui-x: 50%;
+        /* Bottom of the photo, under the caption (where the phone art goes) */
+        top: auto;
+        bottom: 1.25rem;
+        width: 17em;
+        font-size: 10.5px;
+        transform: translateX(-50%);
+    }
+
+    .mobCaption {
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        min-height: 460px;
+        padding: 1.5rem 1.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+    }
+
+    .badge {
+        font-size: 0.875rem;
+    }
+
+    /* The phone fills the bottom on small screens, so the copy always sits at the top */
+    .mobCaption {
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .captionTitle {
+        font-size: 1.5rem;
+    }
+
+    .caption {
+        font-size: 1rem;
+    }
+}

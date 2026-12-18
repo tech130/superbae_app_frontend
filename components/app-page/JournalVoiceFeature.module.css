@@ -1,0 +1,403 @@
+/* Voice journal feature card, following the uploaded design (grey card, overlapping stat card, mint arrow CTA).
+   Sits inside the journal section's grey panel, under the carousel. */
+.feature {
+    composes: theme from './theme.module.css';
+    --vj-ink: var(--sb-ink);
+    --vj-muted: var(--sb-muted);
+    /* Waveforms and voice UI keep a colour of their own; buttons stay ink */
+    --vj-blue: #4a6fd8;
+    --vj-mint: var(--sb-mint);
+    --vj-font: var(--sb-body);
+    padding: 72px 40px 16px;
+    font-family: var(--vj-font);
+    color: var(--vj-ink);
+    letter-spacing: normal;
+}
+
+.stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 585fr 560fr;
+    max-width: 1145px;
+    margin: 0 auto;
+    padding: 0 0 0 70px;
+    min-height: 735px;
+}
+
+/* ── MAIN CARD ── */
+.card {
+    position: relative;
+    z-index: 1;
+    padding: 40px 40px 300px;
+    border-radius: 16px 0 0 16px;
+    background: var(--sb-card);
+    box-shadow: var(--sb-shadow-card);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--sb-accent);
+}
+
+.logoIcon {
+    width: 32px;
+    height: 32px;
+}
+
+.title {
+    margin: 30px 0 0;
+    font-family: var(--sb-display);
+    font-size: clamp(36px, 4.4vw, 60px);
+    font-weight: 700;
+    font-stretch: 70%;
+    font-variation-settings: 'wdth' 70;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--vj-ink);
+}
+
+.line {
+    display: block;
+    white-space: nowrap;
+}
+
+.iconWave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 0.7em;
+    margin: 0 0.12em;
+    vertical-align: middle;
+}
+
+.iconWave i {
+    display: block;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--vj-blue);
+}
+
+.iconPlay,
+.iconHeart {
+    display: inline-block;
+}
+
+.iconPlay {
+    width: 0.55em;
+    height: 0.55em;
+    vertical-align: middle;
+    color: var(--vj-blue);
+}
+
+.iconHeart {
+    width: 0.62em;
+    height: 0.47em;
+    vertical-align: middle;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--sb-surface);
+    font-size: 14px;
+    color: var(--sb-muted);
+}
+
+.text {
+    max-width: 330px;
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--vj-muted);
+}
+
+/* ── RIGHT ILLUSTRATION ── */
+.side {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 105px 40px 0;
+    border-radius: 0 16px 16px 0;
+    background: #fff;
+}
+
+.phone {
+    width: 100%;
+    max-width: 330px;
+    padding: 22px 18px 24px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #f7f7f7 0%, #fff 100%);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 24px 48px -24px rgba(0, 0, 0, 0.18);
+}
+
+.phoneHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.phoneHead em {
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    color: #8a8a8a;
+}
+
+.voiceNote {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--sb-sky);
+}
+
+.voicePlay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--vj-blue);
+    color: #fff;
+    font-size: 10px;
+}
+
+.voiceWave {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    gap: 3px;
+}
+
+.voiceWave i {
+    display: block;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--vj-blue);
+}
+
+.voiceTime {
+    font-size: 11px;
+    color: var(--vj-blue);
+}
+
+.arrowDown {
+    margin: 8px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #b5b5b5;
+}
+
+.entry {
+    padding: 14px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.entry p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #444;
+}
+
+.entryTags {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.entryTags span {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f2f2f2;
+    font-size: 10px;
+}
+
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--vj-mint);
+    font-size: 11px;
+}
+
+.summary strong {
+    font-size: 12px;
+}
+
+/* ── STAT CARD (overlaps the bottom-left corner) ── */
+.stat {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    width: 247px;
+    height: 297px;
+    padding: 16px 15px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+.statTitle {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: 20px;
+    font-weight: 600;
+    font-stretch: 88%;
+    font-variation-settings: 'wdth' 88;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--vj-ink);
+}
+
+.statSub {
+    margin: 10px 0 0;
+    font-size: 8.5px;
+    line-height: 1.3;
+    color: #555;
+}
+
+.statWave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 52px 0 22px;
+}
+
+.bars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.bars i {
+    display: block;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--vj-blue);
+}
+
+.statValue {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--vj-blue);
+}
+
+.tagRow {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+.tag {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--sb-sky);
+    font-size: 8.5px;
+    color: #2a4f9e;
+}
+
+/* ── CTA (mint arrow) ── */
+.cta {
+    position: absolute;
+    z-index: 2;
+    left: 247px;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: calc(585 / 1145 * 100% + 70px - 247px + 25px);
+    height: 118px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    background: var(--sb-accent);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    border-radius: 0 12px 12px 0;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+    transition: filter 0.2s ease;
+}
+
+.cta:hover {
+    filter: brightness(0.94);
+    color: #fff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991px) {
+    .feature {
+        padding: 48px 16px 8px;
+    }
+
+    .stage {
+        grid-template-columns: 1fr;
+        padding: 0;
+        min-height: 0;
+    }
+
+    .card {
+        padding: 32px 28px 40px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .side {
+        padding: 32px 24px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    .stat {
+        position: relative;
+        width: 100%;
+        height: auto;
+        margin-top: 16px;
+        padding-bottom: 20px;
+    }
+
+    .cta {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 84px;
+        margin-top: 16px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    .line {
+        white-space: normal;
+    }
+
+    .text {
+        max-width: none;
+    }
+}

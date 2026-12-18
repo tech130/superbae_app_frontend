@@ -1,0 +1,325 @@
+/* The shop footer's look (superbaeshop-new components/layout/Footer.js), as a CSS module */
+
+.footer {
+    background: #fff url('/images/bannerbackground/footer-background.png') center center / contain no-repeat;
+    /* the whole SuperBae watermark, never cropped or stretched, at every screen size */
+    color: #111111;
+    padding-top: 50px;
+    font-family: 'SfPro', sans-serif;
+}
+
+.footer a {
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.footer a:hover {
+    opacity: 0.7;
+}
+
+/* Same widths as the Bootstrap container the shop footer sits in */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+
+/* Logo | Explore | Products: 3 / 4 / 5 of 12 columns on desktop */
+.top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .top {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .brand {
+        grid-column: 1 / -1;
+        margin-bottom: 25px;
+    }
+}
+
+@media (min-width: 992px) {
+    .top {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+    }
+    .brand {
+        grid-column: auto;
+        margin-bottom: 0;
+    }
+}
+
+.logoBtn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.logoBtn img {
+    display: block;
+    width: 100px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #000;
+    max-width: 230px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 16px;
+}
+
+.list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.list li {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.list li a {
+    color: #000;
+}
+
+/* Explore and product links: 2 columns filled column-by-column like the design */
+.exploreGrid,
+.productsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: 40px;
+}
+
+.exploreGrid {
+    grid-template-rows: repeat(5, auto);
+}
+
+/* Legal & Policies */
+.legal {
+    margin-top: 45px;
+    padding-top: 32px;
+    border-top: 1px solid #eaeaea;
+}
+
+.legalHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 18px;
+}
+
+.legalHead .title {
+    margin: 0;
+}
+
+.legalHead p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Two columns like the shop footer; the App card keeps its half */
+.legalGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.legalCard {
+    background: #f6f6f7;
+    border-radius: 16px;
+    padding: 18px 20px 6px;
+}
+
+.legalCardHead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+}
+
+.legalIcon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #111111;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
+}
+
+.legalLabel {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111111;
+}
+
+.legalSub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #6b7280;
+}
+
+.legalLinks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.legalLinks li + li {
+    border-top: 1px solid #e7e7ea;
+}
+
+.footer .legalLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 14px;
+    color: #111111;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.footer .legalLink:hover {
+    opacity: 1;
+    color: #d14e9a;
+}
+
+.footer .legalLink:focus-visible {
+    outline: 2px solid #d14e9a;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.legalLink svg {
+    flex: none;
+    color: #9ca3af;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.legalLink:hover svg {
+    color: #d14e9a;
+    transform: translateX(3px);
+}
+
+/* Email + social icons */
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 45px;
+}
+
+.email {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.footer .email {
+    color: #111111;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: #111111;
+    transition: background 0.2s;
+}
+
+.footer .social a:hover {
+    background: #e5e5e5;
+    opacity: 1;
+}
+
+.bottom {
+    border-top: 1px solid #eaeaea;
+    margin-top: 45px;
+    padding: 18px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111111;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .contact {
+        justify-content: center;
+        text-align: center;
+    }
+    .exploreGrid,
+    .productsGrid {
+        column-gap: 20px;
+    }
+    .title {
+        margin-top: 25px;
+    }
+}
+
+/* Tablets and phones: room under the last row so the chat bubble (bottom right) doesn't cover it */
+@media (max-width: 991px) {
+    .bottom {
+        padding-bottom: 88px;
+    }
+}
+
+/* Phones: the App card takes the full width */
+@media (max-width: 575px) {
+    .legalGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .legalCard {
+        padding: 16px 16px 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .legalLink svg {
+        transition: none;
+    }
+}

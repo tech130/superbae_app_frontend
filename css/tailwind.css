@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Luxury palette: cream, ivory, beige, charcoal, gold accent */
+  --background: #faf9f7;
+  --foreground: #1a1816;
+  --card: #ffffff;
+  --card-foreground: #1a1816;
+  --popover: #ffffff;
+  --popover-foreground: #1a1816;
+  --primary: #1a1816;
+  --primary-foreground: #faf9f7;
+  --secondary: #d4af8f;
+  --secondary-foreground: #1a1816;
+  --muted: #e8e4dd;
+  --muted-foreground: #6b6560;
+  --accent: #c9a981;
+  --accent-foreground: #1a1816;
+  --destructive: #dc2626;
+  --border: #e0dbd2;
+  --input: #f5f1ec;
+  --ring: #d4af8f;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1a1816;
+  --foreground: #faf9f7;
+  --card: #2a2520;
+  --card-foreground: #faf9f7;
+  --popover: #2a2520;
+  --popover-foreground: #faf9f7;
+  --primary: #faf9f7;
+  --primary-foreground: #1a1816;
+  --secondary: #d4af8f;
+  --secondary-foreground: #1a1816;
+  --muted: #4a453f;
+  --muted-foreground: #b8b3ac;
+  --accent: #c9a981;
+  --accent-foreground: #1a1816;
+  --destructive: #f87171;
+  --border: #3a3530;
+  --input: #2a2520;
+  --ring: #d4af8f;
+}
