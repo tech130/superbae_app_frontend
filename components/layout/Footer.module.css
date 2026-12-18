@@ -142,11 +142,11 @@
 }
 
 /* Two columns like the shop footer; the App card keeps its half */
-.legalGrid {
+/* .legalGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-}
+} */
 
 .legalCard {
     background: #f6f6f7;
@@ -309,10 +309,10 @@
 
 /* Phones: the App card takes the full width */
 @media (max-width: 575px) {
-    .legalGrid {
+    /* .legalGrid {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
-    }
+    } */
     .legalCard {
         padding: 16px 16px 4px;
     }
